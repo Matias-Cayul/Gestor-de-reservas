@@ -1,3 +1,26 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: reservas-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_reddit?serverTimezone=UTC&useSSL=false
+    username: root
+    password: Matiascayul2006
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+
+jwt:
+  secret: ClaveSuperSeguraPeroDeVerdadSuperSegura
+  expiration: 86400000
