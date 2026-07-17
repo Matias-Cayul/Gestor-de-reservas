@@ -28,7 +28,7 @@ public class SecurityConfig {
                 .httpBasic(httpBasic -> httpBasic.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST,"/api/autenticacion/registrarse").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/autenticacion/registro").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/autenticacion/login").permitAll()
                         .anyRequest().authenticated()
                 )

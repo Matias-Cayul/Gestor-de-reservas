@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.List;
 
 @Service
 public class JwtService {
@@ -37,14 +38,14 @@ public class JwtService {
         return id.longValue();
     }
 
-    public String generarToken(UsuarioModel usuario) {
+    public String generarToken(String email, Long id, List<String> roles) {
         Date ahora = new Date();
         Date expira = new Date(ahora.getTime() + expirationMs);
 
         return Jwts.builder()
-                .setSubject(usuario.getEmail())
-                .claim("id", usuario.getId())
-                .claim("roles", usuario.getRoles())
+                .setSubject(email)
+                .claim("id", id)
+                .claim("roles", roles)
                 .setIssuedAt(ahora)
                 .setExpiration(expira)
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
