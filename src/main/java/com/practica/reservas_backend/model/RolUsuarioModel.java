@@ -22,7 +22,7 @@ public class RolUsuarioModel {
     private String nombreRol;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_usuario", nullable = false)
-    private UsuarioModel usuarioModel;
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private UsuarioModel usuario;
 
 }
