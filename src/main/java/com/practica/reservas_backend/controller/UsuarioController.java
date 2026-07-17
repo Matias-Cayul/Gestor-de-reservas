@@ -1,5 +1,6 @@
 package com.practica.reservas_backend.controller;
 
+import com.practica.reservas_backend.dto.LoginRequest;
 import com.practica.reservas_backend.dto.TokenResponse;
 import com.practica.reservas_backend.dto.UsuarioRequest;
 import com.practica.reservas_backend.service.UsuarioService;
@@ -25,4 +26,11 @@ public class UsuarioController {
         return ResponseEntity.status(HttpStatus.CREATED).body(token);
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request){
+        TokenResponse token = service.login(request);
+        return ResponseEntity.ok(token);
+    }
+
+    
 }

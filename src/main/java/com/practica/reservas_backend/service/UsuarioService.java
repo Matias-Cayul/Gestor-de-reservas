@@ -1,7 +1,10 @@
 package com.practica.reservas_backend.service;
 
+import com.practica.reservas_backend.dto.LoginRequest;
 import com.practica.reservas_backend.dto.TokenResponse;
 import com.practica.reservas_backend.dto.UsuarioRequest;
+import com.practica.reservas_backend.exception.ContrasenaInvalidaException;
+import com.practica.reservas_backend.exception.UsuarioNoEncontradoException;
 import com.practica.reservas_backend.exception.UsuarioYaExisteException;
 import com.practica.reservas_backend.model.RolUsuarioModel;
 import com.practica.reservas_backend.model.UsuarioModel;
@@ -60,5 +63,33 @@ public class UsuarioService {
                 .token(token)
                 .build();
 
+    }
+
+
+    public TokenResponse login(LoginRequest request){
+        // Validamos que existe el usuario
+        UsuarioModel user = usuarioRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new UsuarioNoEncontradoException("El email o contraseña es incorrecto"));
+
+        // Validamos que la contraseña coincida
+        boolean coincide = passwordEncoder.matches(request.getContrasena(), user.getContrasena());
+
+        if(!coincide){
+            throw new ContrasenaInvalidaException("El email o contraseña es incorrecto");
+        }
+
+        // Transformamos los roles a String
+        List<String> roles = new ArrayList<>();
+        for (RolUsuarioModel rol: user.getRoles()){
+            roles.add(rol.getNombreRol());
+        }
+
+        // Contruccion del token
+        String token = jwtService.generarToken(user.getEmail(), user.getId(), roles);
+
+        return TokenResponse.builder()
+                .subject(user.getEmail())
+                .token(token)
+                .build();
     }
 }
